@@ -1,0 +1,36 @@
+CREATE TABLE category(
+cid int PRIMARY KEY AUTO_INCREMENT,
+cname varchar(20) UNIQUE
+)
+INSERT into  category(cname)
+
+VALUES ('mens-category'),
+('Kids-category');
+ALTER TABLE customercategory 
+ADD CONSTRAINT  fk_cutomer 
+ FOREIGN KEY (customer_id) REFERENCES customer(id)
+
+ALTER TABLE customercategory
+ADD CONSTRAINT  fk_category
+FOREIGN KEY (cid) REFERENCES category(cid)
+
+ALTER TABLE customer
+DROP COLUMN cid;
+DELETE FROM customer WHERE id=0
+INSERT INTO customer (id,cname,email,Address)
+VALUES (2,'ibrahim','ibrahim@gmail.com','A584')
+
+INSERT INTO category(cname)
+VALUES ('menscategory'),
+('kidscategory')
+;
+
+SELECT 
+  c.cname AS Customername,
+  c.email AS EMAIL,
+  cat.cname As categoryname
+  FROM customercategory cc
+  JOIN customer c
+   ON cc.customer_id=c.id
+   JOIN category  cat
+   ON cc.cid=cat.cid;

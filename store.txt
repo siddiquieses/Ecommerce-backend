@@ -1,0 +1,38 @@
+withyout parameter
+DELIMITER $$
+
+  CREATE PROCEDURE showcustomer()
+  BEGIN
+    SELECT * FROM customer;
+  END$$
+DELIMITER ;
+
+
+withparameter
+DELIMITER $$
+
+  CREATE PROCEDURE showcustomerwithid(IN studentid int )
+  BEGIN
+    SELECT * FROM customer  WHERE id=id;
+  END$$
+DELIMITER ;
+
+
+DELIMITER $$
+
+ CREATE PROCEDURE countcustomer(OUT total INT)
+ BEGIN
+  SELECT COUNT(*) INTO  total FROM customer;
+ END$$
+
+DELIMITER ;
+
+DELIMITER $$
+   
+    CREATE PROCEDURE  showcustomerbyname(IN cid int , OUT  NAME varchar(20))
+    BEGIN 
+      SELECT * INTO NAME FROM customer WHERE id=cid;
+ 
+    END$$
+
+DELIMITER ;

@@ -1,0 +1,5 @@
+Category
+ Create:http://localhost:5000/api/category/create
+ Get:http://localhost:5000/api/category/getcategory
+ Put:http://localhost:5000/api/category/6a85af5c5d5824c6df4abe2f
+ Delete:http://localhost:5000/api/category/6a85af5c5d5824c6df4abe2f
