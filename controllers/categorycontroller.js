@@ -67,3 +67,16 @@ catch(error){
 }
  
 }
+
+exports.getsinglecategory = async (req, res) => {
+    try {
+        const category = await Categorymodel.findById(req.params.id);
+        if (!category) {
+            return res.status(404).json({ sucess: false, message: "category not found" });
+        }
+        res.status(200).json({ sucess: true, data: category });
+    }
+    catch (error) {
+        res.status(500).json({ sucess: false, message: error.message });
+    }
+}

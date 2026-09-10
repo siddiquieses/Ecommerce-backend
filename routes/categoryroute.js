@@ -1,9 +1,17 @@
-const route = require('express').Router();
-// const route = express.Router()
-const {createcategory,getcategory,updatecategory,deletecategory} = require('../controllers/categorycontroller');
+const express = require('express');
+const router = express.Router();
+const {
+    createcategory,
+    getcategory,
+    updatecategory,
+    deletecategory,
+    getsinglecategory
+} = require('../controllers/categorycontroller');
 
-route.post('/create',createcategory)
-route.get('/getcategory',getcategory)
-route.put('/:id',updatecategory)
-route.delete('/:id',deletecategory)
-module.exports = route;
+router.post('/create', createcategory);
+router.get('/getcategory', getcategory);
+router.get('/getcategory/:id', getsinglecategory);   // ⚠️ ye specific route upar rakhein
+router.put('/:id', updatecategory);
+router.delete('/:id', deletecategory);
+
+module.exports = router;
