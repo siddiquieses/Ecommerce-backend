@@ -2,6 +2,9 @@ import Dashboard from "./Dashboard";
 import Category from "./Component/Category";
 import { Routes, Route } from "react-router-dom";
 import { Row, Col, Card } from "react-bootstrap";
+import Editcategory from "./Component/Editcategory";
+import Categorylist from "./Component/Categorylist";
+import Addproduct from "./Component/Addproduct";
 
 function DashboardHome() {
   return (
@@ -55,8 +58,12 @@ function App() {
     <Routes>
       <Route path="/dashboard" element={<Dashboard />}>
         <Route index element={<DashboardHome />} />
-        <Route path="category" element={<Category />} />
+            <Route path="create" element={<Category />} />
+        <Route path="getcategory" element={<Categorylist />} />
+    <Route path="Addproduct" element={<Addproduct/>} />
+        
       </Route>
+       <Route path="/editcategory/:id" element={<Editcategory />} />
     </Routes>
   );
 }

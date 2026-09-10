@@ -1,53 +1,61 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
+import { useParams, useNavigate } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api/category"
 
-function Editcategory({ category, oncancel,  onupdate }) {
-    const [data, setdata] = useState({
-        name: category.name,
-        description: category.description,
-        slug: category.slug
-    })
-    const handlechange=(e)=>{
-        setdata({...data,[e.target.name]: e.target.value})
-    }
-    const handelupdate =async (e)=>{
-        e.preventDefault()
-        try{
-             const response  = await axios.put(`${API_URL}/${category._id}`,data)
-             onupdate(response.data.data)
+function Editcategory() {
+    const { id } = useParams() //receive
+    const navigate = useNavigate()
+    const [name, setname] = useState("");
+    const [description, setdescription] = useState("");
+    const GET_URL = `http://localhost:5000/api/category/getcategory/${id}` //id ki basis mai data get karlia
+
+    useEffect(() => {
+        const fetchingcategory = async () => {
+            try {
+                const response = await axios.get(GET_URL);
+                setname(response.data.data.name)
+                setdescription(response.data.data.description)
+            }
+            catch (error) {
+                console.log(error)
+            }
         }
-         catch(error){
-       alert("data is not updated")
+        fetchingcategory()
+    }, [id]);
+    // ==========================================update 
+    const update_url = `http://localhost:5000/api/category/${id}`
+    const handlesubmit = async (e) => {
+        e.preventDefault();
+        try {
+            await axios.put(update_url,{name,description})
+            navigate("/dashboard")
         }
+        catch(error){
+          console.log(error)
+        }
+
     }
     return (
         <>
-
-            <form >
+            <form onSubmit={handlesubmit} >
 
                 <h1>Updated Form</h1>
                 <input type="text"
                     name="name"
-                    value={data.name}
-                 onChange={handlechange}
+                    value={name}
+                    onChange={(e) => setname(e.target.value)}
                 />
                 <br />
                 <input type="text"
                     name="description"
-                    value={data.description}
-                 onChange={handlechange}
+                    value={description}
+                    onChange={(e) => setdescription(e.target.value)}
                 />
                 <br />
-                <input type="text"
-                    name="slug"
-                    value={data.slug}
-                 onChange={handlechange}
-                />
-                <br />
-                <button type="submit" onClick={handelupdate}>Update data</button>
-                <button type="button" onClick={oncancel}>Cancel</button>
+
+                <button type="submit">Update data</button>
+                <button type="button" >Cancel</button>
             </form>
         </>
     );

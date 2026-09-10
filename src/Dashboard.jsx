@@ -28,9 +28,22 @@ function Dashboard() {
 
               <Nav.Link
                 as={Link}
-                to="/dashboard/category"
+                to="/dashboard/create"
               >
-                Category
+                Add  Category
+              </Nav.Link>
+
+              <Nav.Link
+                as={Link}
+                to="/dashboard/getcategory"
+              >
+                View  Category
+              </Nav.Link>
+
+              <Nav.Link
+                as={Link}
+                to="/dashboard/addproduct">
+                Add product
               </Nav.Link>
 
             </Nav>

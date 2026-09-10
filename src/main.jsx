@@ -9,8 +9,7 @@ import Editcategory from "./Component/Editcategory";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-      {/* <App /> */}
-      <Categorylist/>
+      <App />
       {/* <Editcategory/> */}
     </BrowserRouter>
   </React.StrictMode>
