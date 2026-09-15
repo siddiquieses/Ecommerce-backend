@@ -13,7 +13,7 @@ apps.use(cors())
 
 apps.use('/api/users',require('./routes/Userroutes'))
 apps.use('/api/category',require('./routes/categoryroute'))
-
+apps.use('/api/images',require('./routes/imageroute'))
 apps.get('/',(request,response)=>{
    response.send('Api is running')
 })

@@ -33,37 +33,36 @@ exports.getcategory = async (request, response) => {
     catch (error) {
         response.status(500).json({ sucess: false, message: error.message });
     }
-} 
-exports.updatecategory= async (req,res)=>{
-    try{
-       const checkcategory = await Categorymodel.findByIdAndUpdate(req.params.id,req.body,{
-        new:true,
-        runValidators:true
-       });
-       if(!checkcategory){
-        return res.status(404).json({sucess:false,message:"category doesnot exist"})
-       }
-       res.status(200).json({sucess:true,message:checkcategory});
+}
+exports.updatecategory = async (req, res) => {
+    try {
+        const checkcategory = await Categorymodel.findByIdAndUpdate(req.params.id, req.body, {
+            new: true,
+            runValidators: true
+        });
+        if (!checkcategory) {
+            return res.status(404).json({ sucess: false, message: "category doesnot exist" })
+        }
+        res.status(200).json({ sucess: true, message: checkcategory });
     }
-    catch(error)
-    {
-       res.status(400).json({sucess:false,message:error.message});
+    catch (error) {
+        res.status(400).json({ sucess: false, message: error.message });
     }
 }
 
-exports.deletecategory =async(req,res)=>{
-try{
-   const category = await Categorymodel.findByIdAndDelete(req.params.id);
-    if(!category){
-        res.status(400).json({
-            sucess:false,message:"category not found"
-        })
+exports.deletecategory = async (req, res) => {
+    try {
+        const category = await Categorymodel.findByIdAndDelete(req.params.id);
+        if (!category) {
+            res.status(400).json({
+                sucess: false, message: "category not found"
+            })
+        }
+        res.status(200).json({ sucess: true, message: "CATEGORY DELETED SUCESSFULLY SEE MONGODB" })
     }
-    res.status(200).json({sucess:true,message:"CATEGORY DELETED SUCESSFULLY SEE MONGODB"})
-}
 
-catch(error){
- res.status(400).json({sucess:false,message:error.message})
-}
- 
+    catch (error) {
+        res.status(400).json({ sucess: false, message: error.message })
+    }
+
 }
